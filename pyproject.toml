@@ -1,0 +1,31 @@
+[project]
+name = "softventures-local"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "sqlalchemy>=2,<3",
+  "alembic>=1.15,<2",
+  "apscheduler>=3.11,<4",
+  "python-dotenv>=1,<2",
+  "tzdata>=2025.1",
+  "pillow>=13.0.0",
+  "python-multipart>=0.0.34",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+files = ["apps/api", "bot", "migrations"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

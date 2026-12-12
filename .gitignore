@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+.npm-cache/
+.env
+private-data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.tsbuildinfo
+node_modules/
+.next/
+out/
+.tools/
