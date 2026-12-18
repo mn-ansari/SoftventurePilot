@@ -1,0 +1,290 @@
+.connectionGrid .actions {
+  margin-bottom: 14px;
+}
+.bufferHeading,
+.orgPicker,
+.channelRow,
+.platformRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bufferHeading {
+  margin-bottom: 22px;
+}
+.bufferHeading .socialIcon {
+  width: 44px;
+}
+.verified,
+.route {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  color: var(--bright);
+  background: var(--soft);
+  border: 1px solid #315363;
+  border-radius: 9px;
+}
+.verified,
+.channelRow .route {
+  margin-left: auto;
+}
+.blocked {
+  border-style: dashed;
+  color: var(--muted);
+  background: var(--input);
+}
+.orgPicker {
+  margin: 14px 0;
+}
+.orgPicker button {
+  flex: none;
+}
+.channelRow,
+.platformRow {
+  border-top: 1px solid var(--rim);
+  padding: 14px 0;
+  margin: 0;
+}
+.grant {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.connectAction {
+  margin-top: 18px;
+  width: 100%;
+}
+.lastSeen {
+  padding-top: 14px;
+}
+.tipPanel {
+  margin-top: 18px;
+  background: var(--input);
+  box-shadow: none;
+}
+.tipPanel p {
+  margin-bottom: 0;
+}
+@media (max-width: 980px) {
+  .mast {
+    flex-wrap: wrap;
+    padding: 15px 4%;
+    row-gap: 10px;
+    min-height: 68px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+  nav a {
+    justify-content: center;
+    flex: 1;
+  }
+  .workspace {
+    padding: 0 4% 56px;
+  }
+  .compose,
+  .connectionGrid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+    gap: 15px;
+  }
+  .gate {
+    gap: 2%;
+    padding: 4vh 4vw;
+    min-height: calc(100svh - 68px);
+  }
+}
+@media (max-width: 760px) {
+  .gate {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 20px 32px;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 22%, #13475b70, transparent 48%);
+  }
+  .core {
+    width: clamp(160px, 32svh, 310px);
+  }
+  .core .signal {
+    width: 280%;
+  }
+  .login {
+    padding: 24px;
+    border-radius: 18px;
+  }
+  .login h1 {
+    margin-top: 12px;
+  }
+  .login p {
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  .compose,
+  .connectionGrid,
+  .grid,
+  .editorGrid:has(video, picture) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .options .grid {
+    gap: 12px;
+  }
+  .sectionhead {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .agent {
+    padding-top: 17px;
+    min-height: 55px;
+  }
+  .agent .signal {
+    top: 0;
+    height: 100px;
+    right: 0;
+    width: 62%;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    gap: 6px;
+  }
+  .agent button {
+    font-size: 12px;
+    padding: 8px;
+    min-height: 36px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .mark {
+    width: 36px;
+    margin-right: 6px;
+  }
+  nav a {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 3px;
+  }
+  .mast:has(nav) {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    row-gap: 4px;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .badge,
+  .local {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .actions button {
+    flex: auto;
+  }
+  .card,
+  .connectionPanel,
+  .tipPanel {
+    border-radius: 15px;
+    padding: 18px;
+  }
+  .workspace .sectionhead,
+  .pageTitle {
+    margin-bottom: 18px;
+  }
+  .progressSteps,
+  .progressSteps li {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .progressSteps li span {
+    width: 21px;
+  }
+  .progressSteps li:not(:last-child):after {
+    margin-left: 0;
+  }
+  .channelRow,
+  .campaign > summary {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .channelRow span:has(small) {
+    flex: 1 1 50%;
+  }
+  .campaign > summary span:first-child {
+    flex: 1 1 80%;
+  }
+  .campaign > summary .route {
+    order: 3;
+    margin-left: 0;
+    max-width: 100%;
+  }
+  .campaign h3 {
+    align-items: start;
+  }
+  .approvalRow .caption {
+    margin-left: 0;
+  }
+  .draftPicker {
+    flex: 1;
+    max-width: 100%;
+  }
+  .sectionhead .actions {
+    width: 100%;
+  }
+  .sectionhead .actions button {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 410px) {
+  .brand {
+    font-size: 17px;
+  }
+  .brand .mark {
+    width: 31px;
+  }
+  .mast {
+    gap: 3px;
+  }
+  .badge {
+    max-width: 115px;
+  }
+  .eyebrow {
+    letter-spacing: 0.05em;
+  }
+  .agent button svg {
+    display: none;
+  }
+  .local {
+    font-size: 10px;
+  }
+  .connections .progressSteps li {
+    flex-direction: column;
+    flex: 1;
+  }
+  .connections .progressSteps li:after {
+    display: none;
+  }
+  .login {
+    padding: 22px 18px;
+  }
+}
+@media (max-width: 355px) {
+  .badge {
+    max-width: 87px;
+  }
+  .agent {
+    flex-wrap: wrap;
+  }
+  .agent .signal {
+    display: none;
+  }
+  .channelRow .route {
+    margin-left: 0;
+  }
+}

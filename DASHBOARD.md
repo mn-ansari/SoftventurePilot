@@ -1,10 +1,10 @@
 # Dashboard design
 
-Use a clean white background, dark text and restrained teal actions. Show account names alongside platform icons. Use text and icons for status so color is never the only signal.
+Use a black background, the original SoftVentures mark and blue tones sampled from the mark. Keep the owner’s media in its original colors. Show account names alongside platform icons. Use text and icons for status so color is never the only signal.
 
 ## Composer
 
-On desktop place upload and brief on the left, selected platform preview on the right. On mobile stack them. Show the actual media crop, caption, hashtags, destination identity, disclosure choices and remaining character budget. Keep primary actions visible without covering the preview.
+Use separate Compose, Queue, Accounts and Settings tabs. Preserve work in progress when switching tabs. On desktop place content on the left and destination selection on the right. On mobile stack them. Keep optional controls collapsed and separate caption preview from final approval. Show the actual media crop, caption, hashtags, destination identity, disclosure choices and remaining character budget. Keep primary actions visible without covering the preview.
 
 The confirmation button should summarize the outcome, for example “Schedule 3 posts and prepare 1 export”. Show date, local time and PKT. Disable submission while saving. Warn if the laptop must remain awake.
 

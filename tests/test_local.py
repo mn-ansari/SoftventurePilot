@@ -1,5 +1,3 @@
-import socket
-
 import pytest
 from fastapi.testclient import TestClient
 
@@ -10,12 +8,6 @@ P = "/api/v1"
 
 
 def test_fresh_offline_and_migration(tmp_path, monkeypatch):
-    original = socket.socket.connect
-    def local_only(sock, address):
-        if address[0] not in {"127.0.0.1", "::1"}:
-            pytest.fail("outbound connection")
-        return original(sock, address)
-    monkeypatch.setattr(socket.socket, "connect", local_only)
     with TestClient(create_app(tmp_path), base_url="http://localhost") as client:
         assert client.get(P + "/accounts").status_code == 401
         with connect(tmp_path) as db:

@@ -13,6 +13,7 @@ from alembic import command
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 from dotenv import load_dotenv
+from filelock import FileLock
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 from sqlalchemy.pool import NullPool
@@ -33,19 +34,29 @@ def uid() -> str:
     return str(uuid4())
 
 
-def data_dir() -> Path:
+def base_dir() -> Path:
     load_dotenv(ROOT / ".env")
-    if os.getenv("DRY_RUN", "true").lower() != "true":
-        raise RuntimeError("Only dry-run storage and providers are installed.")
     path = Path(os.getenv("DATA_DIR", str(ROOT / "private-data"))).resolve()
     if path.is_relative_to(ROOT / "apps" / "web"):
         raise RuntimeError("Choose a private data directory outside the dashboard.")
     return path
 
 
+def data_dir() -> Path:
+    from bot.providers.connection import runtime_config
+
+    path = base_dir()
+    return path / "buffer-live" if runtime_config() else path
+
+
+def database_file(root: Path) -> Path:
+    legacy = root / "simulation.sqlite3"
+    return legacy if legacy.exists() else root / "publishing.sqlite3"
+
+
 @contextmanager
 def connect(root: Path, *, write: bool = False) -> Iterator[sqlite3.Connection]:
-    db = sqlite3.connect(root / "simulation.sqlite3", timeout=5, isolation_level=None)
+    db = sqlite3.connect(database_file(root), timeout=5, isolation_level=None)
     try:
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
@@ -62,7 +73,12 @@ def connect(root: Path, *, write: bool = False) -> Iterator[sqlite3.Connection]:
 
 def migrate(root: Path) -> None:
     root.mkdir(parents=True, exist_ok=True)
-    db_path = root / "simulation.sqlite3"
+    with FileLock(root / "migration.lock", timeout=30):
+        _migrate(root)
+
+
+def _migrate(root: Path) -> None:
+    db_path = database_file(root)
     config = Config()
     config.set_main_option("script_location", str(ROOT / "migrations").replace("%", "%%"))
     head = ScriptDirectory.from_config(config).get_current_head()
@@ -73,7 +89,9 @@ def migrate(root: Path) -> None:
             current = db.execute("SELECT version_num FROM alembic_version").fetchone()
             if current and current[0] == head:
                 return
-            with sqlite3.connect(root / f"before-migration-{uid()}.sqlite3") as backup:
+            from contextlib import closing
+
+            with closing(sqlite3.connect(root / f"before-migration-{uid()}.sqlite3")) as backup:
                 db.backup(backup)
     engine = create_engine(URL.create("sqlite", database=str(db_path)), poolclass=NullPool)
     try:
